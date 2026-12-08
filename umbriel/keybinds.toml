@@ -1,0 +1,161 @@
+# ~/.config/umbriel/keybinds.toml
+# Make sure [keybinds] is REMOVED from ~/.config/umbriel/config.toml so it doesn't override this file.
+
+[keybinds]
+
+# ---------------------------
+# ---- SESSION & SYSTEM -----
+# ---------------------------
+"Mod+Shift+Escape"  = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Mod+O"             = { action = "overview-toggle", repeat = false }
+"Mod+Shift+O"       = { action = "overview-toggle spread", repeat = false }
+"Mod+L"             = "spawn noctalia msg session lock"
+"Mod+Alt+C"         = "spawn noctalia msg panel-toggle session"
+
+# ---------------------------
+# ---- WINDOW MANAGEMENT ----
+# ---------------------------
+"Mod+Q"             = { action = "window-close", repeat = false }
+"Mod+Escape"        = { action = "window-kill", repeat = false }
+"Mod+Alt+Space"     = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+T"       = { action = "window-focus-switch-floating", repeat = false }
+"Mod+D"             = { action = "window-toggle-maximize", repeat = false }
+"Mod+F"             = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Alt+P"         = { action = "window-toggle-pinned", repeat = false } # Moved from Mod+P (used by hyprpicker)
+"Mod+N"       	    = { action = "window-minimize", repeat = false }
+"Mod+Shift+N"       = { action = "window-restore-minimized", repeat = false }
+
+
+# Change focus
+"Mod+Left"          = "window-focus-left"
+"Mod+Right"         = "window-focus-right"
+"Mod+Up"            = "window-focus-up"
+"Mod+Down"          = "window-focus-down"
+"Alt+Tab"           = "spawn noctalia msg window-switcher hold"
+"Alt+Shift+Tab"     = "spawn noctalia msg window-switcher hold reverse"
+"Mod+Tab"           = "spawn noctalia msg window-switcher"
+
+# Move windows / columns (scrolling layout uses column-move-left/right)
+"Mod+Shift+Left"    = "column-move-left"
+"Mod+Shift+Right"   = "column-move-right"
+"Mod+Shift+Up"      = "window-move-up"
+"Mod+Shift+Down"    = "window-move-down"
+
+# Scrolling column sizing, stacking & tabs (from Umbriel defaults, shifted off Mod+Period)
+"Mod+R"             = "window-cycle-primary-extent"
+"Mod+Shift+R"       = "window-cycle-primary-extent-back"
+"Mod+Minus"         = "window-modify-primary-extent -0.02"
+"Mod+Equal"         = "window-modify-primary-extent +0.02"
+"Mod+Ctrl+Minus"    = "window-modify-secondary-extent -0.02"
+"Mod+Ctrl+Equal"    = "window-modify-secondary-extent +0.02"
+"Mod+BracketLeft"   = "window-consume-left"
+"Mod+BracketRight"  = "window-consume-right"
+"Mod+Alt+W"         = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Alt+Right"     = "column-focus-tab-next"
+"Mod+Alt+Left"      = "column-focus-tab-previous"
+
+# Note: Mod + Left-drag (move) and Mod + Right-drag (resize) are built-in automatically in Umbriel.
+
+# Scratchpad (shifted to Mod+Grave / backtick so Mod+Space stays Noctalia launcher)
+"Mod+Shift+Grave"   = { action = "window-move-to-scratchpad", repeat = false }
+"Mod+Grave"         = "scratchpad-toggle"
+"Mod+Ctrl+Grave"    = { action = "window-restore-from-scratchpad", repeat = false }
+
+# ------------------
+# ---- LAUNCHER ----
+# ------------------
+"Mod+Return"        = { action = "spawn kitty", repeat = false }
+"Mod+E"             = { action = "spawn luciole", repeat = false }
+"Mod+T"             = { action = "spawn gnome-text-editor --new-window", repeat = false }
+"Mod+C"             = { action = "spawn gnome-calculator", repeat = false }
+"XF86Calculator"    = { action = "spawn gnome-calculator", repeat = false }
+"Mod+W"             = { action = "spawn firefox", repeat = false }
+"Ctrl+Shift+Escape" = { action = "spawn kitty -e btop", repeat = false }
+
+# Noctalia shell panels
+"Mod+Space"         = "spawn noctalia msg panel-toggle launcher"
+"Mod+Period"        = "spawn noctalia msg panel-toggle launcher /emo"
+"Mod+Z"             = "spawn noctalia msg settings-toggle"
+"Mod+X"             = "spawn noctalia msg panel-toggle control-center"
+"Mod+Shift+W"       = "spawn noctalia msg panel-toggle wallpaper"
+"Mod+V"             = "spawn noctalia msg panel-toggle clipboard"
+"Mod+A"             = "spawn noctalia msg panel-toggle control-center notifications"
+
+# ---------------------------
+# ---- HARDWARE CONTROLS ----
+# ---------------------------
+"XF86AudioRaiseVolume"  = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume"  = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute"         = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute"      = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay"         = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioPause"        = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext"         = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev"         = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp"   = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# -------------------
+# ---- UTILITIES ----
+# -------------------
+"Mod+P"             = { action = "spawn hyprpicker -a -n", repeat = false }
+"Print"             = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Mod+Print"         = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+
+# -------------------------------
+# ---- WORKSPACES & MONITORS ----
+# -------------------------------
+# Focus monitors (Umbriel uses directional/relative output actions instead of output names)
+"Mod+1"             = "output-focus-left"
+"Mod+2"             = "output-focus-right"
+"Mod+3"             = "output-focus-next"
+
+# Move window to monitor
+"Mod+Shift+1"         = "window-move-to-output-left"
+"Mod+Shift+2"         = "window-move-to-output-right"
+"Mod+Shift+3"         = "window-move-to-output-next"
+"Mod+Shift+WheelUp"   = "window-move-to-output-previous"
+"Mod+Shift+WheelDown" = "window-move-to-output-next"
+
+# Switch workspace on current monitor (Umbriel workspaces are per-output by default)
+"Mod+Ctrl+1"        = "workspace-switch 1"
+"Mod+Ctrl+2"        = "workspace-switch 2"
+"Mod+Ctrl+3"        = "workspace-switch 3"
+"Mod+Ctrl+4"        = "workspace-switch 4"
+"Mod+Ctrl+5"        = "workspace-switch 5"
+"Mod+Ctrl+6"        = "workspace-switch 6"
+"Mod+Ctrl+7"        = "workspace-switch 7"
+"Mod+Ctrl+8"        = "workspace-switch 8"
+"Mod+Ctrl+9"        = "workspace-switch 9"
+
+# Move window to workspace & follow
+"Mod+Ctrl+Shift+1"  = "window-move-to-workspace 1"
+"Mod+Ctrl+Shift+2"  = "window-move-to-workspace 2"
+"Mod+Ctrl+Shift+3"  = "window-move-to-workspace 3"
+"Mod+Ctrl+Shift+4"  = "window-move-to-workspace 4"
+"Mod+Ctrl+Shift+5"  = "window-move-to-workspace 5"
+"Mod+Ctrl+Shift+6"  = "window-move-to-workspace 6"
+"Mod+Ctrl+Shift+7"  = "window-move-to-workspace 7"
+"Mod+Ctrl+Shift+8"  = "window-move-to-workspace 8"
+"Mod+Ctrl+Shift+9"  = "window-move-to-workspace 9"
+
+# Move window to workspace silently
+"Mod+Shift+Alt+1"   = "window-move-to-workspace-silent 1"
+"Mod+Shift+Alt+2"   = "window-move-to-workspace-silent 2"
+"Mod+Shift+Alt+3"   = "window-move-to-workspace-silent 3"
+"Mod+Shift+Alt+4"   = "window-move-to-workspace-silent 4"
+"Mod+Shift+Alt+5"   = "window-move-to-workspace-silent 5"
+"Mod+Shift+Alt+6"   = "window-move-to-workspace-silent 6"
+"Mod+Shift+Alt+7"   = "window-move-to-workspace-silent 7"
+"Mod+Shift+Alt+8"   = "window-move-to-workspace-silent 8"
+"Mod+Shift+Alt+9"   = "window-move-to-workspace-silent 9"
+
+# Adjacent workspaces & monitors
+"Mod+Ctrl+Right"    = "workspace-next"
+"Mod+Ctrl+Left"     = "workspace-previous"
+"Mod+Ctrl+Down"     = "overview-toggle"
+"Mod+WheelDown"     = "workspace-previous"
+"Mod+WheelUp"       = "workspace-next"
+"Mod+Ctrl+WheelUp"  = "output-focus-previous"
+"Mod+Ctrl+WheelDown"= "output-focus-next"
+

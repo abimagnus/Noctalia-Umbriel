@@ -1,0 +1,29 @@
+# ~/.config/umbriel/workspaces.toml
+# Each monitor gets its own independent workspaces 1, 2, and 3.
+
+# Primary 1440p Monitor (DP-1)
+[[workspace]]
+name   = "1"
+output = "DP-1"
+
+[[workspace]]
+name   = "2"
+output = "DP-1"
+
+[[workspace]]
+name   = "3"
+output = "DP-1"
+
+# Secondary 1080p Monitor (HDMI-A-1)
+[[workspace]]
+name   = "1"
+output = "HDMI-A-1"
+
+[[workspace]]
+name   = "2"
+output = "HDMI-A-1"
+
+[[workspace]]
+name   = "3"
+output = "HDMI-A-1"
+

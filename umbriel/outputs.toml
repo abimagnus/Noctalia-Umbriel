@@ -1,0 +1,18 @@
+# ~/.config/umbriel/outputs.toml
+
+# Left Monitor (MSI MP225 on HDMI-A-1)
+[output."Microstep MSI MP225 PC6M105900320"]
+enabled  = true
+mode     = "1920x1080@100"   # Change to "1920x1080@60" if you prefer 60Hz on the secondary display
+position = [ 0, 0 ]
+scale    = 1.0
+
+# Right / Primary Monitor (Acer VG271U on DP-1)
+[output."Acer Technologies VG271U 0x048112C7"]
+enabled        = true
+mode           = "2560x1440@144"
+position       = [ 1920, 0 ]
+scale          = 1.0
+vrr            = "fullscreen"   # Matches Hyprland vrr = 3 (both displays are VRR-capable)
+direct_scanout = true           # Matches Hyprland direct_scanout = 2
+

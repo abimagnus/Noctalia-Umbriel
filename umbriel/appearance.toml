@@ -1,0 +1,29 @@
+# ~/.config/umbriel/appearance.toml
+
+[appearance]
+border_width      = 2
+corner_radius     = 10
+prefer_no_csd     = true
+opaque_fullscreen = true   # Keeps fullscreen windows at 1.0 opacity (replaces fullscreen_opacity = 1.0)
+
+[appearance.title_bar]
+mode            = "on"                                # "on", "negotiated", "forced", or "off"
+button_position = "right"                             # or "left"
+buttons         = ["minimize", "maximize", "close"]   # Order from title outward
+
+[appearance.blur]
+enabled   = true
+optimized = true
+radius    = 5
+passes    = 4
+
+# Gaps live under [layout] in Umbriel
+[layout]
+gap = 6   # Total gap between windows (matches Hyprland gaps_in = 3 per side)
+
+[layout.struts]
+left   = 8
+right  = 8
+top    = 8
+bottom = 8
+

@@ -1,0 +1,182 @@
+# ~/.config/umbriel/windowrules.toml
+
+# -------------------------------------------------
+# 1. GLOBAL DEFAULTS (from decorations.lua & defaults)
+# -------------------------------------------------
+# Focused windows get 0.95 opacity; unfocused windows get 0.85 opacity.
+# (Fullscreen 1.0 opacity is handled by `opaque_fullscreen = true` in appearance.toml.)
+[[window_rule]]
+opacity = 0.95
+blur    = true
+
+[[window_rule]]
+match.is_focused = false
+opacity          = 0.85
+
+# -------------------------------------------------
+# 2. NOCTALIA & SYSTEM WINDOWS
+# -------------------------------------------------
+[[window_rule]]
+match.app_id             = "^(dev\\.)?noctalia\\.Noctalia(\\.Settings)?$"
+default_floating         = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id             = "^dev\\.noctalia\\.UmbrielSharePicker$"
+default_floating         = true
+default_floating_size_px = { width = 800, height = 600 }
+
+# Picture-in-Picture (pinned in bottom-right)
+[[window_rule]]
+match.title              = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$"
+default_floating         = true
+default_maximize         = false
+default_pinned           = true
+default_floating_size_px = { width = 480, height = 270 }
+default_position         = { x = 20, y = 20, anchor = "bottom_right" }
+
+# Desktop notification toasts
+[[window_rule]]
+match.title      = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused  = false
+default_pinned   = true
+
+# -------------------------------------------------
+# 3. GAMING RULES
+# -------------------------------------------------
+# Route Steam games & gamescope to the "gaming" workspace
+[[window_rule]]
+match.app_id      = "^(steam_app.*|gamescope)$"
+default_workspace = "gaming"
+
+# Fullscreen active game windows (excluding Windows path titles like \home\)
+[[window_rule]]
+match.app_id       = "^(steam_app.*|gamescope)$"
+match.title        = "^(?!.*\\\\home\\\\).+$"
+default_fullscreen = true
+
+# Keep blank-titled Steam splash/launcher windows floating & windowed
+[[window_rule]]
+match.app_id       = "^(steam_app.*)$"
+match.title        = "^$"
+default_floating   = true
+default_fullscreen = false
+default_workspace  = "gaming"
+
+# Steam Friends List & Launching dialog
+[[window_rule]]
+match.app_id     = "^(steam)$"
+match.title      = "^(Friends List)$"
+default_floating = true
+
+[[window_rule]]
+match.app_id      = "^(steam)$"
+match.title       = "^(Launching\\.{3})$"
+default_floating  = true
+default_workspace = "gaming"
+
+# -------------------------------------------------
+# 4. APPLICATION RULES
+# -------------------------------------------------
+# Windows .exe apps & game launchers
+[[window_rule]]
+match.app_id       = "^(.*\\.exe)$"
+default_floating   = true
+default_fullscreen = false
+default_output   = "DP-1"
+
+[[window_rule]]
+match.app_id     = "^(.*[Ll]auncher.*)$"
+default_floating = true
+default_output = "DP-1"
+
+# Vesktop / Discord
+[[window_rule]]
+match.app_id     = "^(vesktop|discord)$"
+default_output = "DP-1"
+
+# Calculator
+[[window_rule]]
+match.app_id             = "^(.*[Cc]alc.*)$"
+default_floating         = true
+default_floating_size_px = { width = 330, height = 465 }
+
+#Qbittorrent
+[[window_rule]]
+match.app_id = "^org\\.qbittorrent\\.qBittorrent$"
+default_floating = true
+# Optional: set an initial width and height in pixels
+default_floating_size_px = { width = 1000, height = 700 }
+
+# KDE tools
+[[window_rule]]
+match.app_id     = "^(org\\.kde\\.keditfiletype)$"
+default_floating = true
+
+[[window_rule]]
+match.app_id             = "^(org\\.kde\\.ark)$"
+default_floating         = true
+default_floating_size_px = { width = 768, height = 432 }
+
+# Swash
+[[window_rule]]
+match.app_id             = "^(.*swash)$"
+match.title              = "^(Swash)$"
+default_floating         = true
+default_floating_size_px = { width = 672, height = 378 }
+
+# Dolphin main window floating (excluding progress/copy/properties dialogs)
+[[window_rule]]
+match.app_id             = "^(org\\.kde\\.dolphin)$"
+match.title              = "^(?!(Moving|Create New|Extract|Compress|Copying|Progress|Configure|Properties|Choose\\sApplication).*).*"
+default_floating         = true
+default_floating_size_px = { width = 960, height = 595 }
+
+# -------------------------------------------------
+# 5. OPACITY OVERRIDES (Full 1.0 opacity for browsers, terminals & media)
+# -------------------------------------------------
+[[window_rule]]
+match.app_id = "^(firefox|zen)$"
+opacity      = 1.0
+
+[[window_rule]]
+match.app_id = "^(kitty|ghostty|[Kk]onsole|Alacritty|gnome-terminal|xfce[0-9]?-terminal)$"
+opacity      = 1.0
+
+[[window_rule]]
+match.app_id = "^(mpv|org\\.kde\\.haruna|.*plex.*|org\\.kde\\.gwenview|.*vlc.*)$"
+opacity      = 1.0
+
+# -------------------------------------------------
+# 6. FLOATING UTILITIES & COMMON MODALS
+# -------------------------------------------------
+[[window_rule]]
+match.app_id     = "^(kvantummanager|qt[56]ct|nwg-look|org\\.pulseaudio\\.pavucontrol|blueman-manager|nm-applet|nm-connection-editor|[Xx]dg-desktop-portal-gtk|.*dialog.*|hyprland-share-picker)$"
+default_floating = true
+
+[[window_rule]]
+match.title      = "^(Winetricks.*|Protontricks.*|Open|Open File|Authentication Required|Add Folder to Workspace|Choose Files|Save As|Confirm to replace files|File Operation Progress|File Upload|Choose wallpaper|Library|.*dialog.*)$"
+default_floating = true
+
+# Prevent empty drag popups from stealing focus
+[[window_rule]]
+match.app_id      = "^$"
+match.title       = "^$"
+match.is_floating = true
+default_floating  = true
+default_focused   = false
+
+# -------------------------------------------------
+# 7. NOCTALIA LAYER RULES
+# -------------------------------------------------
+[[layer_rule]]
+match.namespace   = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|window-switcher|desktop-widget-[^\"]*)$"
+blur              = true
+blur_ignore_alpha = 0.4
+blur_popups       = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized  = false
+

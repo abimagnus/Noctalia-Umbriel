@@ -1,0 +1,62 @@
+# ~/.config/umbriel/animations.toml
+
+# 1. Custom Bézier curves ([x1, y1, x2, y2])
+# Note: "linear" is already a built-in curve in Umbriel, so it doesn't need to be redefined.
+[animation.beziers]
+easeOutQuint   = [0.23, 1.0,  0.32, 1.0]
+easeInOutCubic = [0.65, 0.05, 0.36, 1.0]
+almostLinear   = [0.5,  0.5,  0.75, 1.0]
+quick          = [0.15, 0.0,  0.1,  1.0]
+overshoot      = [0.5,  0.9,  0.1,  1.1]
+
+# 2. Custom Springs
+# Umbriel uses damping ratio (zeta = c / (2 * sqrt(k * m))), whereas Hyprland uses raw damping (c).
+[animation.springs]
+easy   = { damping = 0.783, stiffness = 500 } # Converted from mass=1, stiffness=500, dampening=35
+rubber = { damping = 0.530, stiffness = 200 } # Converted from mass=1, stiffness=200, dampening=15
+
+# 3. Global Defaults (Hyprland speed 3 = 300ms)
+[animation]
+enabled = true
+duration_ms = 300
+curve = "quick"
+
+# 4. Window Animations
+# Hyprland's "windows" leaf splits into windows_in, windows_out, windows_move, and windows_resize in Umbriel.
+# Note: Springs calculate their own settling duration, so duration_ms isn't needed when using a spring.
+[animation.windows_in]
+enabled = true
+style = "slide"
+curve = "easy"
+
+[animation.windows_out]
+enabled = true
+style = "slide"
+curve = "easy"
+
+[animation.windows_move]
+enabled = true
+curve = "easy"
+
+[animation.windows_resize]
+enabled = true
+curve = "easy"
+
+# 5. Workspaces (Hyprland speed 5 = 500ms)
+[animation.workspaces]
+enabled = true
+style = "slide"
+duration_ms = 500
+curve = "quick"
+
+# 6. Special Workspaces -> Scratchpads (Hyprland speed 2 = 200ms)
+# Umbriel uses named scratchpads instead of Hyprland special workspaces.
+[animation.scratchpad]
+enabled = true
+duration_ms = 200
+curve = "quick"
+
+# Keep layer animations disabled if using Noctalia (Noctalia animates its own surfaces)
+[animation.layers]
+enabled = false
+

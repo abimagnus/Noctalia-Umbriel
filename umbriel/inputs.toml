@@ -1,0 +1,34 @@
+# ~/.config/umbriel/inputs.toml
+# Reference: https://docs.noctalia.dev/umbriel/input/
+
+[input.mouse]
+accel_profile = "flat"
+sensitivity = 0.0
+
+[input.touchpad]
+accel_profile = "flat"
+# sensitivity = -0.25
+# tap = true
+# natural_scroll = true
+
+# Touchpad Gestures
+# Umbriel supports: "workspaces", "overview", "overview_spread", or "none".
+# (Arbitrary window actions like close/fullscreen/float are not supported on swipe gestures yet.)
+
+# Matches your 4-finger horizontal workspace swipe
+[input.touchpad.gestures.four_finger]
+left  = "workspaces"
+right = "workspaces"
+up    = "overview"
+down  = "overview_spread"
+
+# Umbriel defaults to 3-finger workspace/strip navigation; set to "none" if you don't want 3-finger swipes
+[input.touchpad.gestures.three_finger]
+left  = "workspaces"
+right = "workspaces"
+up    = "workspaces"
+down  = "workspaces"
+
+[input]
+middle_click_paste = false
+
