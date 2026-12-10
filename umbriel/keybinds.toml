@@ -106,9 +106,12 @@
 # ---- WORKSPACES & MONITORS ----
 # -------------------------------
 # Focus monitors (Umbriel uses directional/relative output actions instead of output names)
-"Mod+1"             = "output-focus-left"
-"Mod+2"             = "output-focus-right"
-"Mod+3"             = "output-focus-next"
+"Mod+1" = "spawn sh -c 'umbriel msg workspace-switch --index 1 --output HDMI-A-1 && umbriel msg workspace-switch --index 1 --output DP-1'"
+"Mod+2" = "spawn sh -c 'umbriel msg workspace-switch --index 2 --output HDMI-A-1 && umbriel msg workspace-switch --index 2 --output DP-1'"
+"Mod+3" = "spawn sh -c 'umbriel msg workspace-switch --index 3 --output HDMI-A-1 && umbriel msg workspace-switch --index 3 --output DP-1'"
+"Mod+4" = "spawn sh -c 'umbriel msg workspace-switch --index 4 --output HDMI-A-1 && umbriel msg workspace-switch --index 4 --output DP-1'"
+"Mod+5" = "spawn sh -c 'umbriel msg workspace-switch --index 5 --output HDMI-A-1 && umbriel msg workspace-switch --index 5 --output DP-1'"
+# Repeat for 4-9
 
 # Move window to monitor
 "Mod+Shift+1"         = "window-move-to-output-left"
@@ -118,37 +121,25 @@
 "Mod+Shift+WheelDown" = "window-move-to-output-next"
 
 # Switch workspace on current monitor (Umbriel workspaces are per-output by default)
-"Mod+Ctrl+1"        = "workspace-switch 1"
-"Mod+Ctrl+2"        = "workspace-switch 2"
-"Mod+Ctrl+3"        = "workspace-switch 3"
-"Mod+Ctrl+4"        = "workspace-switch 4"
-"Mod+Ctrl+5"        = "workspace-switch 5"
-"Mod+Ctrl+6"        = "workspace-switch 6"
-"Mod+Ctrl+7"        = "workspace-switch 7"
-"Mod+Ctrl+8"        = "workspace-switch 8"
-"Mod+Ctrl+9"        = "workspace-switch 9"
+"Mod+Ctrl+1"        = "workspace-switch --index 1"
+"Mod+Ctrl+2"        = "workspace-switch --index 2"
+"Mod+Ctrl+3"        = "workspace-switch --index 3"
+"Mod+Ctrl+4"        = "workspace-switch --index 4"
+"Mod+Ctrl+5"        = "workspace-switch --index 5"
 
 # Move window to workspace & follow
-"Mod+Ctrl+Shift+1"  = "window-move-to-workspace 1"
-"Mod+Ctrl+Shift+2"  = "window-move-to-workspace 2"
-"Mod+Ctrl+Shift+3"  = "window-move-to-workspace 3"
-"Mod+Ctrl+Shift+4"  = "window-move-to-workspace 4"
-"Mod+Ctrl+Shift+5"  = "window-move-to-workspace 5"
-"Mod+Ctrl+Shift+6"  = "window-move-to-workspace 6"
-"Mod+Ctrl+Shift+7"  = "window-move-to-workspace 7"
-"Mod+Ctrl+Shift+8"  = "window-move-to-workspace 8"
-"Mod+Ctrl+Shift+9"  = "window-move-to-workspace 9"
+"Mod+Ctrl+Shift+1"  = "window-move-to-workspace --index 1"
+"Mod+Ctrl+Shift+2"  = "window-move-to-workspace --index 2"
+"Mod+Ctrl+Shift+3"  = "window-move-to-workspace --index 3"
+"Mod+Ctrl+Shift+4"  = "window-move-to-workspace --index 4"
+"Mod+Ctrl+Shift+5"  = "window-move-to-workspace --index 5"
 
 # Move window to workspace silently
-"Mod+Shift+Alt+1"   = "window-move-to-workspace-silent 1"
-"Mod+Shift+Alt+2"   = "window-move-to-workspace-silent 2"
-"Mod+Shift+Alt+3"   = "window-move-to-workspace-silent 3"
-"Mod+Shift+Alt+4"   = "window-move-to-workspace-silent 4"
-"Mod+Shift+Alt+5"   = "window-move-to-workspace-silent 5"
-"Mod+Shift+Alt+6"   = "window-move-to-workspace-silent 6"
-"Mod+Shift+Alt+7"   = "window-move-to-workspace-silent 7"
-"Mod+Shift+Alt+8"   = "window-move-to-workspace-silent 8"
-"Mod+Shift+Alt+9"   = "window-move-to-workspace-silent 9"
+"Mod+Shift+Alt+1"   = "window-move-to-workspace-silent --index 1"
+"Mod+Shift+Alt+2"   = "window-move-to-workspace-silent --index 2"
+"Mod+Shift+Alt+3"   = "window-move-to-workspace-silent --index 3"
+"Mod+Shift+Alt+4"   = "window-move-to-workspace-silent --index 4"
+"Mod+Shift+Alt+5"   = "window-move-to-workspace-silent --index 5"
 
 # Adjacent workspaces & monitors
 "Mod+Ctrl+Right"    = "workspace-next"

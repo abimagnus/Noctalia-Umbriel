@@ -35,18 +35,21 @@ files = [
 #
 [general]
 mod_key = "Super"
+show_cheatsheet = false
 autostart = [
    "dbus-update-activation-environment --systemd --all",
    "noctalia",
    "xhost +SI:localuser:root",
+#   "python3 /home/dragoneye/.config/umbriel/sync-workspaces.py",
 ]
 xwayland = true
 
 [environment]
 # Optional: ensures Wayland backend for Qt/Electron/SDL if not using UWSM
-# QT_QPA_PLATFORM = "wayland;xcb"
-# ELECTRON_OZONE_PLATFORM_HINT = "auto"
-# SDL_VIDEODRIVER = "wayland"
+QT_QPA_PLATFORM = "wayland;xcb"
+QT_QPA_PLATFORMTHEME = "qt6ct"
+ELECTRON_OZONE_PLATFORM_HINT = "auto"
+SDL_VIDEODRIVER = "wayland"
 
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
 # xwayland_native_resolution = true
